@@ -20,6 +20,7 @@ const schema = yup
 const Login = () => {
   const {
     control,
+    handleSubmit,
     formState: { errors, isValid },
   } = useForm<IFormLogin>({
     resolver: yupResolver(schema),
@@ -28,28 +29,37 @@ const Login = () => {
     reValidateMode: "onChange",
   });
 
+  const onSubmit = async (data: IFormLogin) => {
+    // Simulating API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    console.log(data);
+    alert('Login realizado com sucesso! (Simulado)');
+  };
+
   return (
     <Container>
       <LoginContainer>
         <Column>
           <Title>Login</Title>
           <Spacing />
-          <Input
-            name="email"
-            placeholder="Email"
-            control={control}
-            errorMessage={errors?.email?.message}
-          />
-          <Spacing />
-          <Input
-            name="password"
-            type="password"
-            placeholder="Senha"
-            control={control}
-            errorMessage={errors?.password?.message}
-          />
-          <Spacing />
-          <Button title="Entrar" />
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <Input
+              name="email"
+              placeholder="Email"
+              control={control}
+              errorMessage={errors?.email?.message}
+            />
+            <Spacing />
+            <Input
+              name="password"
+              type="password"
+              placeholder="Senha"
+              control={control}
+              errorMessage={errors?.password?.message}
+            />
+            <Spacing />
+            <Button title="Entrar" type="submit" />
+          </form>
         </Column>
       </LoginContainer>
     </Container>
